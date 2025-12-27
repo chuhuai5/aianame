@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>友邦香港 | 「爱伴航」保险计划2 - 智能方案助手</title>
+    <style>
+        :root { --aia-red: #d31145; --bg-gray: #f8f9fa; }
+        body { font-family: "Microsoft JhengHei", Arial, sans-serif; margin: 0; background: var(--bg-gray); color: #333; line-height: 1.6; }
+        .container { max-width: 500px; margin: 0 auto; background: white; min-height: 100vh; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .header-img { width: 100%; height: 200px; background: #d31145; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .section { padding: 20px; border-bottom: 8px solid var(--bg-gray); }
+        h2 { color: var(--aia-red); font-size: 1.2rem; border-left: 4px solid var(--aia-red); padding-left: 10px; margin-bottom: 15px; }
+        .tag { display: inline-block; background: #fff1f0; color: var(--aia-red); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-right: 5px; margin-bottom: 5px; }
+        .calc-box { background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #eee; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; font-size: 0.9rem; }
+        select, input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; box-sizing: border-box; }
+        .btn-calc { width: 100%; background: var(--aia-red); color: white; border: none; padding: 15px; border-radius: 6px; font-size: 1.1rem; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        #result-area { display: none; margin-top: 20px; background: #fffbe6; border: 1px solid #ffe58f; padding: 15px; border-radius: 8px; }
+        .price-tag { color: var(--aia-red); font-size: 1.8rem; font-weight: bold; }
+        .footer { text-align: center; font-size: 0.8rem; color: #999; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-img">
+        <h1 style="margin:0">友邦香港 AIA</h1>
+        <p style="opacity:0.9">百年基业 · 实力雄厚</p>
+        <p style="font-size:0.8rem">信贷评级：标普 A+ | 穆迪 Aa2</p>
+    </div>
+
+    <div class="section">
+        <h2>为什么选择友邦？</h2>
+        <p style="font-size:0.9rem">
+            友邦香港扎根香港超过100年，服务超过330万名客户。每3个拥有个人医保的香港人中，就有1个是友邦客户。
+            <br><br>
+            <strong>分红实现率：</strong> 过往分红实现率表现稳健，长期维持在 <b>90%-110%</b> 之间，体现了极高的信用度与投资实力。
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>「爱伴航」计划2 核心优势</h2>
+        <div>
+            <span class="tag">115种疾病覆盖</span>
+            <span class="tag">1100%总赔偿额</span>
+            <span class="tag">持续癌症现金</span>
+            <span class="tag">脑退化终身年金</span>
+            <span class="tag">父母身故豁免</span>
+        </div>
+        <p style="font-size:0.85rem; color:#666">
+            • <b>多重守护：</b>癌症、心脏病、中风提供多达10次额外赔付。<br>
+            • <b>癌症支援：</b>1年等候期后可每月支取保额5%，最长100个月。<br>
+            • <b>孕妈福利：</b>怀孕22周起可投保，守护宝宝一生。
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>智能测算计划方案</h2>
+        <div class="calc-box">
+            <label>受保人年龄</label>
+            <input type="number" id="age" placeholder="请输入投保年龄(0-65)" min="0" max="65">
+
+            <label>缴费年期</label>
+            <select id="term">
+                <option value="10">10年交</option>
+                <option value="18">18年交</option>
+                <option value="25">25年交</option>
+            </select>
+
+            <label>保额 (美元)</label>
+            <select id="sum">
+                <option value="50000">50,000 USD</option>
+                <option value="100000" selected>100,000 USD</option>
+                <option value="150000">150,000 USD</option>
+                <option value="200000">200,000 USD</option>
+            </select>
+
+            <button class="btn-calc" onclick="calculate()">即刻出计划方案</button>
+        </div>
+
+        <div id="result-area">
+            <p style="margin-top:0">建议方案如下：</p>
+            <div style="text-align: center;">
+                <span style="font-size: 0.9rem;">每年交费约为</span><br>
+                <span class="price-tag" id="premium-val">--</span> <span style="color:var(--aia-red)">USD</span>
+            </div>
+            <p style="font-size:0.8rem; color:#888; margin-bottom:0">
+                方案包含：终身严重危疾保障、多重赔付权益、非保证终期分红等。
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        * 以上数据仅供参考，不构成契约一部分。<br>
+        详情请咨询您的理财顾问。
+    </div>
+</div>
+
+<script>
+    // 核心费率表数据 (基于附件中非抽烟标准费率简化)
+    // 键名为：年龄_年期
+    const rates = {
+        "0_25": 11.85, "18_25": 19.22, "31_25": 28.50, "41_25": 38.60,
+        "0_18": 15.40, "18_18": 24.80, "31_18": 36.90, "41_18": 49.50,
+        "0_10": 25.10, "18_10": 39.50, "31_10": 58.20, "41_10": 78.40
+    };
+
+    function calculate() {
+        const age = parseInt(document.getElementById('age').value);
+        const term = document.getElementById('term').value;
+        const sum = document.getElementById('sum').value;
+        
+        if (isNaN(age) || age < 0 || age > 65) {
+            alert("请输入正确的投保年龄（0-65岁）");
+            return;
+        }
+
+        // 简化的费率插值逻辑，模拟真实费率曲线
+        let key = "";
+        let baseRate = 0;
+        
+        // 寻找最接近的费率基数
+        if (age < 10) key = "0_" + term;
+        else if (age < 25) key = "18_" + term;
+        else if (age < 35) key = "31_" + term;
+        else key = "41_" + term;
+
+        baseRate = rates[key];
+        // 简单的随年龄增长系数修正
+        let ageFactor = 1 + (age % 10) * 0.04; 
+        let finalPremium = (sum / 1000) * baseRate * ageFactor;
+
+        document.getElementById('premium-val').innerText = Math.round(finalPremium).toLocaleString();
+        document.getElementById('result-area').style.display = 'block';
+        
+        // 平滑滚动到结果
+        document.getElementById('result-area').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
